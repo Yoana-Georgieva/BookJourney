@@ -1,0 +1,103 @@
+/* Admin users table styling (beige theme, softer accents) */
+.admin-users-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 0 40px;
+}
+
+.admin-users-title {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #3b2a1a;
+    text-align: center;
+    margin: 18px 0 26px;
+    font-size: 28px;
+}
+
+.admin-users-table-wrap {
+    background: rgba(245, 239, 223, 0.92);
+    border: 1px solid rgba(59, 42, 26, 0.12);
+    border-radius: 18px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+    padding: 10px;
+}
+
+.admin-users-table {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: #3b2a1a;
+}
+
+.admin-users-table thead th {
+    background: rgba(221, 213, 190, 0.6);
+    color: rgba(59, 42, 26, 0.95);
+    border-bottom: 1px solid rgba(59, 42, 26, 0.14);
+    padding: 14px 16px;
+}
+
+.admin-users-table tbody td {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(59, 42, 26, 0.08);
+    vertical-align: middle;
+}
+
+.admin-users-table tbody tr:nth-child(even) {
+    background: rgba(221, 213, 190, 0.35);
+}
+
+.admin-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.admin-badge-active {
+    background: rgba(154, 165, 90, 0.25);
+    color: #6c7a2d;
+    border: 1px solid rgba(154, 165, 90, 0.45);
+}
+
+.admin-badge-blocked {
+    background: rgba(168, 92, 82, 0.18);
+    color: #8f463b;
+    border: 1px solid rgba(168, 92, 82, 0.45);
+}
+
+.admin-btn {
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    border: 1px solid transparent;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+.admin-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.12);
+}
+
+.admin-btn-activate {
+    background: rgba(154, 165, 90, 0.25);
+    border-color: rgba(154, 165, 90, 0.6);
+    color: #5d6a25;
+}
+
+.admin-btn-activate:hover {
+    filter: brightness(1.05);
+}
+
+.admin-btn-block {
+    background: rgba(168, 92, 82, 0.18);
+    border-color: rgba(168, 92, 82, 0.55);
+    color: #7f3a31;
+}
+
+.admin-btn-block:hover {
+    filter: brightness(1.04);
+}

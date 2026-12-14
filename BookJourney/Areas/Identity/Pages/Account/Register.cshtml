@@ -1,0 +1,57 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+    ViewData["FullWidth"] = true;
+}
+
+<link rel="stylesheet" href="~/css/register.css" />
+
+<div class="register-page">
+    <div class="register-frame">
+        <div class="register-card">
+        <h1 class="register-title">Регистрация</h1>
+
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="register-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="mb-2">
+                <label asp-for="Input.FirstName" class="form-label inputLabel">Как искаш да те наричаме?</label>
+                <input asp-for="Input.FirstName" class="form-control" aria-required="true" />
+                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Input.Email" class="form-label inputLabel">Имейл</label>
+                <input id="emailInput" asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Input.Password" class="form-label inputLabel">Парола</label>
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.ConfirmPassword" class="form-label inputLabel">Потвърди паролата</label>
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button id="registerSubmit" type="submit" class="btn register-btn w-100">
+                Създай нов акаунт
+            </button>
+            <div class="d-flex align-items-center justify-content-center">
+                <a asp-page="/Account/Login"
+                   asp-route-returnUrl="@Model.ReturnUrl" class="linkLogIn">
+                    Вече имаш акаунт? Влез в него!
+                </a>
+            </div>           
+        </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

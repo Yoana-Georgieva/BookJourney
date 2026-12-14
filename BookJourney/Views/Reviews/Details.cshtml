@@ -1,0 +1,49 @@
+﻿@model BookJourney.Models.Review
+
+@{
+    ViewData["Title"] = "Детайли за рецензия";
+}
+
+<h1>Детайли за рецензия</h1>
+
+<div class="row">
+    <!-- Ляво: данни -->
+    <div class="col-md-8">
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">Книга</dt>
+            <dd class="col-sm-9">@Model.Book.Title</dd>
+
+            <dt class="col-sm-3">Автор</dt>
+            <dd class="col-sm-9">@Model.Book.Author</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Text)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Text)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Rating)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Rating)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.PublishedOn)</dt>
+            <dd class="col-sm-9">@Model.PublishedOn.ToLocalTime().ToString("HH:mm dd.MM.yyyy")</dd>
+        </dl>
+
+        <a asp-action="Index">Назад към списъка</a>
+    </div>
+
+    <!-- Дясно: корица -->
+    <div class="col-md-4 text-center">
+        @if (!string.IsNullOrWhiteSpace(Model.Book.CoverImagePath))
+        {
+            <img src="@Model.Book.CoverImagePath"
+                 alt="Корица"
+                 class="img-fluid rounded shadow"
+                 style="max-height: 360px; object-fit: contain;" />
+        }
+        else
+        {
+            <div class="border rounded p-3 text-muted">
+                Няма налична корица
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,42 @@
+@model BookJourney.Models.Note
+
+@{
+    ViewData["Title"] = "Нова бележка";
+}
+
+<h1>Нова бележка</h1>
+<hr />
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="BookId" />
+
+    <div class="mb-3">
+        <label class="form-label">Книга</label>
+        <p class="form-control-plaintext">
+            <strong>@ViewBag.SelectedBookTitle</strong>
+        </p>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Page" class="control-label"></label>
+        <input asp-for="Page" class="form-control" type="number" min="1" />
+        <span asp-validation-for="Page" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NoteContent" class="control-label"></label>
+        <textarea asp-for="NoteContent" class="form-control"></textarea>
+        <span asp-validation-for="NoteContent" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Създай</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

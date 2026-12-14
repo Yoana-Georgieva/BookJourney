@@ -1,0 +1,68 @@
+@model List<BookJourney.ViewModels.AdminUserListItemVM>
+
+@{
+    ViewData["Title"] = "Администрация на читателски профили";
+}
+
+<link rel="stylesheet" href="~/css/admin-users.css" asp-append-version="true" />
+
+<div class="admin-users-page">
+    <h2 class="admin-users-title">Читателски профили</h2>
+
+    <div class="table-responsive admin-users-table-wrap">
+        <table class="table admin-users-table align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Имейл</th>
+                <th scope="col">Статус</th>
+                <th scope="col" class="text-end">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model == null || Model.Count == 0)
+        {
+            <tr>
+                <td colspan="3" class="text-muted">Няма намерени читателски акаунти.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.IsBlocked)
+                        {
+                            <span class="admin-badge admin-badge-blocked">Блокиран профил</span>
+                        }
+                        else
+                        {
+                            <span class="admin-badge admin-badge-active">Активен профил</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (user.IsBlocked)
+                        {
+                            <form asp-action="Unblock" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button type="submit" class="admin-btn admin-btn-activate">Активирай профил</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Block" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button type="submit" class="admin-btn admin-btn-block">Блокирай</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+        </table>
+    </div>
+</div>

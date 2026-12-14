@@ -1,0 +1,209 @@
+@model BookJourney.Models.Book
+@using BookJourney.Enums
+@using BookJourney.Infrastructure.Extensions
+
+@{
+    ViewData["Title"] = "Детайли за книга";
+    ViewData["FullWidth"] = true;
+
+    var notes = ViewBag.Notes as List<Note>;
+    var review = ViewBag.Review;
+
+    bool canWriteReview = Model.Status == ReadingStatus.Finished;
+}
+
+<link rel="stylesheet" href="~/css/books.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+
+<div class="books-page">
+    <div class="books-content">
+        <h1 class="books-title">Детайли за книга</h1>
+        <div class="bj-form-divider"></div>
+
+        <div class="bj-edit-card">
+            <!-- TOP: info + cover -->
+            <div class="bj-edit-grid bj-details-top">
+                <div class="bj-edit-left">
+                    <div class="mb-3">
+                        <label class="form-label">Заглавие</label>
+                        <div class="bj-readonly">@Model.Title</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Автор</label>
+                        <div class="bj-readonly">@Model.Author</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Жанр</label>
+                        <div class="bj-readonly">@EnumExtensions.GetDisplayName(Model.Genre)</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Статус</label>
+                        <div class="bj-readonly">@EnumExtensions.GetDisplayName(Model.Status)</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Общ брой страници</label>
+                        <div class="bj-readonly">@Model.TotalPages</div>
+                    </div>
+                </div>
+
+                <aside class="bj-edit-right">
+                    <div class="bj-edit-cover">
+                        <div class="bj-cover-label">Снимка на корицата</div>
+
+                        <img class="bj-cover-preview bj-cover-preview--details"
+                             src="@(!string.IsNullOrEmpty(Model.CoverImagePath) ? Model.CoverImagePath : "/images/covers/cover-placeholder.png")"
+                             alt="Корица" />
+                    </div>
+                </aside>
+            </div>
+
+            <!-- BOTTOM: Notes + Review panels (better layout) -->
+            <div class="bj-details-panels">
+                <!-- NOTES -->
+                <section class="bj-panel">
+                    <div class="bj-panel-head">
+                        <div class="bj-panel-title">Бележки</div>
+                    </div>
+
+                    <div class="bj-panel-body">
+                        @if (notes != null && notes.Count > 0)
+                        {
+                            <div id="notesScroller" class="bj-notes-scroller">
+                                @for (int i = 0; i < notes.Count; i++)
+                                {
+                                    <div class="bj-note">
+                                        <div class="bj-note-text">@notes[i].NoteContent</div>
+
+                                        <div class="bj-note-meta">
+                                            <span class="bj-note-meta-item">📄 @notes[i].Page</span>
+                                            <span class="bj-note-meta-item">📅 @notes[i].DateCreated.ToLocalTime().ToString("dd.MM.yyyy")</span>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="bj-empty-tile">Няма бележки</div>
+                        }
+                    </div>
+
+
+                    <div class="bj-panel-actions">
+                        <a asp-controller="Notes"
+                           asp-action="Create"
+                           asp-route-bookId="@Model.Id"
+                           class="btn bj-action-btn w-100">
+                            Добави бележка
+                        </a>
+                    </div>
+                </section>
+
+                <!-- REVIEW -->
+                <section class="bj-panel">
+                    <div class="bj-panel-head">
+                        <div class="bj-panel-title">Ревю</div>
+                    </div>
+
+                    <div class="bj-panel-body">
+                        @if (review != null)
+                        {
+                            <div class="bj-review-rating">
+                                <span class="bj-review-rating-label">
+                                    Оценката ти за книгата:
+                                </span>
+
+                                <span class="bj-review-stars">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= (int)ViewBag.ReviewRating)
+                                        {
+                                            <span class="star filled">★</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="star">☆</span>
+                                        }
+                                    }
+                                </span>
+                            </div>
+                            <div class="bj-review-box">@review</div>
+                        }
+                        else
+                        {
+                            <div class="bj-empty-tile">Няма ревю</div>
+                        }
+                    </div>
+
+                    <div class="bj-panel-actions">
+                        @if (review != null)
+                        {
+                            <form asp-controller="Reviews"
+                                  asp-action="Delete"
+                                  method="post"
+                                  class="w-100">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="id" value="@ViewBag.ReviewId" />
+
+                                <button type="submit" class="btn bj-action-btn w-100">
+                                    Изтрий ревю
+                                </button>
+                            </form>
+                        }
+                        else if (canWriteReview)
+                        {
+                            <a asp-controller="Reviews"
+                               asp-action="Create"
+                               asp-route-bookId="@Model.Id"
+                               class="btn bj-action-btn w-100">
+                                Напиши ревю
+                            </a>
+                        }
+                        else
+                        {
+                            <div class="bj-hint-tile">Ревю може да се добавя след като книгата е „Прочетена“.</div>
+                        }
+                    </div>
+                </section>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="bj-edit-actions">
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   asp-route-genre="@Context.Request.Query["genre"]"
+                   asp-route-status="@Context.Request.Query["status"]"
+                   asp-route-sort="@Context.Request.Query["sort"]"
+                   asp-route-search="@Context.Request.Query["search"]"
+                   asp-route-page="@Context.Request.Query["page"]"
+                   asp-route-pageSize="@Context.Request.Query["pageSize"]"
+                   class="btn bj-action-btn">Редакция</a>
+                <a asp-action="Delete"
+                   asp-route-id="@Model.Id"
+                   asp-route-genre="@Context.Request.Query["genre"]"
+                   asp-route-status="@Context.Request.Query["status"]"
+                   asp-route-sort="@Context.Request.Query["sort"]"
+                   asp-route-search="@Context.Request.Query["search"]"
+                   asp-route-page="@Context.Request.Query["page"]"
+                   asp-route-pageSize="@Context.Request.Query["pageSize"]"
+                   class="btn bj-action-btn">Изтриване</a>
+                <a asp-action="Index"
+                   asp-route-genre="@Context.Request.Query["genre"]"
+                   asp-route-status="@Context.Request.Query["status"]"
+                   asp-route-sort="@Context.Request.Query["sort"]"
+                   asp-route-search="@Context.Request.Query["search"]"
+                   asp-route-page="@Context.Request.Query["page"]"
+                   asp-route-pageSize="@Context.Request.Query["pageSize"]"
+                   class="btn bj-action-btn">
+                    Назад към списъка
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+

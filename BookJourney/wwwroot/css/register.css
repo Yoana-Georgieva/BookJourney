@@ -1,0 +1,107 @@
+﻿/* Цялата страница: фонът е картината, без бяла рамка около нея */
+.register-page {
+    min-height: 100vh;
+    position: relative;
+    background: url("/images/register/register_background.png") no-repeat center center;
+    background-size: cover; /* изображението покрива целия екран, без празни бели полета */
+    background-color: #f5eee1; /* резервен цвят зад картинката, в тон с бежовото */
+}
+
+/* Рамката от картината НЕ е отделен елемент – тя е в background.
+   Този контейнер е “невидима зона”, която трябва да попадне в рамката. */
+.register-frame {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 460px;
+    max-width: 80vw;
+    padding: 22px 26px;
+    background: transparent; 
+}
+/* Реалната “бежова рамка” като отделна картинка */
+.register-card {
+    background: url("/images/register/register_card.png") no-repeat center;
+    background-size: 100% 100%;
+    min-height: 515px;
+    height: auto;
+    padding: 34px 56px; 
+    overflow: visible;
+}
+.register-form .text-danger {
+    font-size: 14px;
+    line-height: 1.1;
+    margin-top: 4px;
+    display: block;
+}
+
+
+/* Заглавие като на първата снимка */
+.register-title {
+    text-align: center;
+    margin: 0 0 12px 0;
+    font-size: 35px;
+    /* font*/
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #403f3f;
+}
+
+/* Полета – по-“деликатни” (без прекалено дебели bootstrap стилове) */
+.register-form .form-control {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #403f3f;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0px;
+    /* font*/
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #403f3f;
+}
+
+.form-check-input {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.inputLabel {
+    font-size: 18px;
+    color: #403f3f;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.register-btn {
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 0;
+    background: rgba(60, 70, 60, 0.85);
+    color: #f0ece2;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition: box-shadow 0.15s ease;
+}
+
+    .register-btn:hover {
+        box-shadow: 2px 4px 10px rgb(128, 128, 128);
+        color: #f0ece2;
+    }
+
+.linkLogIn {
+    color: #403f3f;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 17px;
+    text-align: center;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.linkLogIn:hover {
+    color: #403f3f;
+    text-decoration: underline;
+}
+
+.nav-item {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #403f3f;
+    font-size: 18px;
+}

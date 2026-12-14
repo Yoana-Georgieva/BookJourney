@@ -1,0 +1,45 @@
+﻿@model BookJourney.Models.Note
+
+@{
+    ViewData["Title"] = "Изтриване на бележка";
+}
+
+<h1>Изтриване</h1>
+
+<h3 class="text-danger">Сигурна ли си, че искаш да изтриеш тази бележка?</h3>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Книга</dt>
+    <dd class="col-sm-9">
+        @Model.Book?.Title — @Model.Book?.Author
+    </dd>
+
+    <dt class="col-sm-3">Дата</dt>
+    <dd class="col-sm-9">
+        @Model.DateCreated.ToString("dd.MM.yyyy")
+    </dd>
+
+    <dt class="col-sm-3">Страница</dt>
+    <dd class="col-sm-9">
+        @Model.Page
+    </dd>
+
+    <dt class="col-sm-3">Бележка</dt>
+    <dd class="col-sm-9">
+        <div class="border rounded p-3 bg-light">
+            @Html.DisplayFor(model => model.NoteContent)
+        </div>
+    </dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Изтрий</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+    </div>
+</form>

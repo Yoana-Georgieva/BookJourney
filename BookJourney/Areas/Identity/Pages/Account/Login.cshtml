@@ -1,0 +1,61 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Влизане в профила";
+    ViewData["FullWidth"] = true;
+}
+
+<link rel="stylesheet" href="~/css/login.css" />
+
+<div class="register-page">
+    <div class="register-frame">
+        <div class="register-card">
+
+            <h1 class="register-title">@ViewData["Title"]</h1>
+
+            <form id="account" method="post" class="register-form">
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="form-grid">
+
+                    <div class="mb-2">
+                        <label asp-for="Input.Email" class="form-label inputLabel">Имейл</label>
+                        <input asp-for="Input.Email"
+                               class="form-control"
+                               autocomplete="username"
+                               aria-required="true" />
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="Input.Password" class="form-label inputLabel">Парола</label>
+                        <input asp-for="Input.Password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               aria-required="true" />
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="login-submit" type="submit" class="btn register-btn w-100">
+                            Вход
+                        </button>
+
+                        <div class="d-flex flex-column align-items-center gap-2 mt-2">
+                            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="linkLogIn">
+                                Нямаш профил? Регистрирай се!
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

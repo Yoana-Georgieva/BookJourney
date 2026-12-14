@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BookJourney</title>
+
+    <link rel="icon" type="image/x-icon" href="~/images/logo/favicon.ico" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/navbar-guest.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+    @{
+        var fullWidth = ViewData["FullWidth"] as bool? ?? false;
+    }
+
+    <header class="bj-header">
+        <nav class="navbar navbar-expand-lg bj-navbar">
+            <div class="container-fluid bj-container">
+
+                <!-- Brand -->
+                <a class="bj-brand navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/layout/logo_color.png" alt="BookJourney" class="bj-logo" />
+                    <div class="bj-brand-text">
+                        <div class="bj-title">BookJourney</div>
+                        <div class="bj-tagline">Твоят читателски дневник</div>
+                    </div>
+                </a>
+
+                <!-- Hamburger -->
+                <button class="navbar-toggler bj-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#bjNav"
+                        aria-controls="bjNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <!-- Menu (важно: navbar-collapse) -->
+                <div class="collapse navbar-collapse bj-collapse" id="bjNav">
+
+                    <!-- Links (център) -->
+                    <ul class="bj-links">
+                        @if (User.Identity == null || !User.Identity.IsAuthenticated || !User.IsInRole("Admin"))
+                        {
+                            <li class="bj-item">
+                                <a class="bj-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "is-active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="Index">Начало</a>
+                            </li>
+                        }
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                        {
+                            <li class="bj-item">
+                                <a class="bj-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "AdminUser" ? "is-active" : "")"
+                                   asp-area="" asp-controller="AdminUser" asp-action="Index">Админ панел</a>
+                            </li>
+                        }
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && !User.IsInRole("Admin"))
+                        {
+                            <li class="bj-sep">|</li>
+                            <li class="bj-item">
+                                <a class="bj-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Books"
+                                                     ? "is-active" : "")"
+                               asp-controller="Books" asp-action="Index">Моята библиотека</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Actions (дясно) -->
+                    <div class="bj-actions">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <partial name="_LoginPartial" />
+                        }
+                        else
+                        {
+                            <a class="bj-btn bj-btn-outline" asp-area="Identity" asp-page="/Account/Login">Вход</a>
+                            <a class="bj-btn bj-btn-solid" asp-area="Identity" asp-page="/Account/Register">Регистрация</a>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <div class="@(fullWidth ? "container-fluid p-0" : "container")">
+        <main role="main" class="@(fullWidth ? "pb-0" : "pb-3")">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="bj-footer">
+        <div class="bj-footer-inner">
+
+            <div class="bj-footer-col">
+                <div class="bj-footer-brand">
+                    <img src="~/images/layout/logo_color.png" alt="BookJourney logo" class="bj-footer-logo" />
+                    <strong>BookJourney</strong>
+                </div>
+
+                <p class="bj-footer-text">
+                    Организирай книги, мисли и напредък на едно място.
+                </p>
+            </div>
+
+            <div class="bj-footer-col">
+                <strong>Контакти</strong>
+                <p>
+                    hello@bookjourney.bg<br />
+                    Велико Търново, България
+                </p>
+            </div>
+
+            <div class="bj-footer-col">
+                <strong>Последвай ни</strong>
+                <div class="bj-footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook "></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bj-footer-bottom">
+            © @DateTime.Now.Year BookJourney. Всички права запазени.
+        </div>
+    </footer>
+
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

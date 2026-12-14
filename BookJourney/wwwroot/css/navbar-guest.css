@@ -1,0 +1,349 @@
+/* ===== BookJourney Guest Navbar ===== */
+
+.bj-header {
+    position: relative;
+    z-index: 100; /* ✅ увеличено за да dropdown менюто да се вижда */
+}
+
+/* ===== Navbar paper effect ===== */
+.bj-navbar {
+    position: relative;
+    background: #ddd5be;
+    border-bottom: 1px solid rgba(64, 63, 63, 0.18);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    overflow: visible;
+}
+
+    /* paper grain */
+    .bj-navbar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 25% 30%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0) 55%), radial-gradient(circle at 70% 60%, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0) 55%), repeating-linear-gradient( 0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, rgba(0,0,0,0.02) 3px, rgba(0,0,0,0.02) 4px );
+        opacity: 0.55;
+        pointer-events: none;
+    }
+
+    /* stitches */
+    .bj-navbar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 10px;
+        bottom: 10px;
+        background: repeating-linear-gradient( 90deg, rgba(59,42,26,0.22) 0 10px, rgba(59,42,26,0) 10px 18px );
+        mask: linear-gradient(#000 0 0) top/100% 1px no-repeat, linear-gradient(#000 0 0) bottom/100% 1px no-repeat;
+        -webkit-mask: linear-gradient(#000 0 0) top/100% 1px no-repeat, linear-gradient(#000 0 0) bottom/100% 1px no-repeat;
+        opacity: 0.55;
+        pointer-events: none;
+    }
+
+.bj-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: nowrap;
+}
+
+/* ===== Brand ===== */
+.bj-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex: 0 0 auto;
+    min-width: 360px;
+}
+
+.bj-logo {
+    width: 75px;
+    height: auto;
+    display: block;
+}
+
+.bj-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.bj-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    color: #3b2a1a;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.bj-tagline {
+    margin-top: 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    color: rgba(59, 42, 26, 0.75);
+    white-space: nowrap;
+}
+
+/* ===== Collapse area ===== */
+.bj-collapse {
+    flex: 1;
+    display: flex !important;
+    align-items: center;
+    gap: 18px; /* по-стегнато */
+    overflow: visible !important; /* ✅ важно за dropdown менюто да не се подрязва */
+}
+
+/* ===== FORCE REMOVE BULLETS ===== */
+.bj-links {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 0 0 auto;
+    margin-left: auto !important; /* ✅ избутва Начало/Функции вдясно */
+}
+
+    .bj-links > li {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+        .bj-links > li::marker {
+            content: "" !important;
+        }
+
+/* ===== Links ===== */
+.bj-link {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: #3b2a1a;
+    text-decoration: none;
+    padding: 6px 6px;
+    white-space: nowrap;
+    position: relative;
+}
+
+    /* elegant underline */
+    .bj-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 100%;
+        height: 2px;
+        background: rgba(59, 42, 26, 0.6);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+    }
+
+    .bj-link:hover {
+        color: #2a1c11;
+    }
+
+        .bj-link:hover::after {
+            transform: scaleX(1);
+        }
+
+    /* active tab */
+    .bj-link.is-active {
+        font-weight: 600;
+    }
+
+        .bj-link.is-active::after {
+            transform: scaleX(1);
+            background: rgba(59, 42, 26, 0.85);
+        }
+
+/* ===== Actions ===== */
+.bj-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    /* ✅ override на Bootstrap ms-lg-auto, за да НЕ се отделя от линковете */
+    margin-left: 12px !important;
+    overflow: visible !important; /* ✅ важно за dropdown менюто да не се подрязва */
+}
+
+.bj-btn {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+}
+
+.bj-btn-outline {
+    color: #3b2a1a;
+    border-color: rgba(59, 42, 26, 0.35);
+    background: transparent;
+}
+
+    .bj-btn-outline:hover {
+        border-color: rgba(59, 42, 26, 0.55);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        color: #3b2a1a;
+    }
+
+.bj-btn-solid {
+    color: #f0ece2;
+    background: rgba(60, 70, 60, 0.88);
+    border-color: rgba(60, 70, 60, 0.88);
+}
+
+    .bj-btn-solid:hover {
+        box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        color: #f0ece2;
+    }
+
+/* ===== Hamburger ===== */
+.bj-toggler {
+    display: none;
+    width: 44px;
+    height: 38px;
+    border: 1px solid rgba(59, 42, 26, 0.25);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.18);
+}
+
+    .bj-toggler span {
+        display: block;
+        height: 2px;
+        width: 22px;
+        margin: 5px auto;
+        background: rgba(59, 42, 26, 0.75);
+    }
+/* ===== User profile dropdown (only the right part) ===== */
+
+.bj-user {
+    display: flex;
+    align-items: center;
+    position: relative; /* ✅ важно за dropdown позициониране */
+}
+
+.bj-user-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(59, 42, 26, 0.22);
+    background: rgba(255,255,255,0.20);
+    color: #3b2a1a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .bj-user-toggle:hover {
+        border-color: rgba(59, 42, 26, 0.35);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+.bj-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(59, 42, 26, 0.20);
+    background: rgba(255,255,255,0.45);
+}
+
+.bj-user-label {
+    white-space: nowrap;
+}
+
+/* Bootstrap adds a caret; this makes it nicer */
+.bj-user-toggle.dropdown-toggle::after {
+    margin-left: 6px;
+    vertical-align: middle;
+    border-top-color: rgba(59, 42, 26, 0.75);
+}
+
+/* Dropdown menu styling */
+.bj-user-menu {
+    border-radius: 16px;
+    border: 1px solid rgba(59, 42, 26, 0.16);
+    box-shadow: 0 18px 38px rgba(0,0,0,0.14);
+    padding: 10px;
+    min-width: 260px;
+    background: rgba(245, 239, 223, 0.96);
+    z-index: 1050; /* ✅ по-висок от navbar z-index за да се вижда */
+    margin-top: 8px; /* ✅ малко разстояние от бутона */
+}
+
+.bj-user-item {
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    color: #3b2a1a;
+}
+
+    .bj-user-item:hover {
+        background: rgba(60, 70, 60, 0.10);
+    }
+
+/* Logout button to behave like link item */
+.bj-user-logout {
+    background: transparent;
+    border: 0;
+    text-align: left;
+    width: 100%;
+    padding: 10px 12px;
+}
+
+/* Fix logout button to look like other nav links */
+.bj-logout {
+    background: transparent;
+    border: 0;
+    padding: 0; /* маха бутон padding */
+    margin: 0;
+    font: inherit; /* взима същия шрифт/размер */
+    line-height: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: inline-block;
+}
+
+    /* по желание: hover като линковете */
+    .bj-logout:hover {
+        color: #2a1c11;
+    }
+.bj-user-toggle:focus,
+.bj-user-toggle:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(60, 70, 60, 0.18) !important; /* мек зелен фокус */
+}
+
+/* ✅ Важно: Bootstrap dropdown показване */
+.bj-user-menu.show {
+    display: block !important;
+}
+
+/* ✅ Уверете се че dropdown менюто е видимо когато е показано */
+.bj-user.dropdown .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    margin-top: 0.125rem;
+}
+
+/* ✅ Когато dropdown е показан, бутонът трябва да има активен стил */
+.bj-user.dropdown .bj-user-toggle.show {
+    border-color: rgba(59, 42, 26, 0.45);
+}

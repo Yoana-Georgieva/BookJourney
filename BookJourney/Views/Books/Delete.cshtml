@@ -1,0 +1,52 @@
+﻿@model BookJourney.Models.Book
+
+@{
+    ViewData["Title"] = "Изтриване на книга";
+    ViewData["FullWidth"] = true;
+}
+
+<link rel="stylesheet" href="~/css/books.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+
+<div class="books-page">
+    <div class="books-content">
+        <h1 class="books-title">Изтриване на книга</h1>
+        <div class="bj-form-divider"></div>
+
+        <div class="bj-form-card">
+            <h3 class="bj-side-title">Сигурен ли си, че искаш да изтриеш тази книга?</h3>
+
+            <div class="mb-3">
+                <label class="form-label">Заглавие</label>
+                <div class="bj-readonly">@Model.Title</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Автор</label>
+                <div class="bj-readonly">@Model.Author</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Жанр</label>
+                <div class="bj-readonly">@Model.Genre</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Общо страници</label>
+                <div class="bj-readonly">@Model.TotalPages</div>
+            </div>
+
+            <form asp-action="Delete" class="bj-edit-actions">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn bj-action-btn">Изтрий</button>
+                <a asp-action="Index"
+                   asp-route-genre="@Context.Request.Query["genre"]"
+                   asp-route-status="@Context.Request.Query["status"]"
+                   asp-route-sort="@Context.Request.Query["sort"]"
+                   asp-route-search="@Context.Request.Query["search"]"
+                   asp-route-page="@Context.Request.Query["page"]"
+                   asp-route-pageSize="@Context.Request.Query["pageSize"]"
+                   class="btn bj-action-btn">
+                    Назад към списъка
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Upload Test";
+}
+
+<h2>Тест: качване на профилна снимка (MVC)</h2>
+<p>1) Логни се. 2) Избери файл. 3) Submit.</p>
+
+<form asp-area="Identity"
+      asp-page="/Account/Manage/Index"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div>
+        <label>Профилна снимка:</label>
+        <input type="file" name="Input.ProfileImage" />
+    </div>
+
+    <hr />
+
+    <div>
+        <label>Първо име:</label>
+        <input type="text" name="Input.FirstName" />
+    </div>
+
+    <div>
+        <label>Фамилия:</label>
+        <input type="text" name="Input.LastName" />
+    </div>
+
+    <div>
+        <label>Bio:</label>
+        <textarea name="Input.Bio"></textarea>
+    </div>
+
+    <button type="submit">Качи и запази</button>
+</form>

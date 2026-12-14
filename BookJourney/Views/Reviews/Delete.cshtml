@@ -1,0 +1,56 @@
+﻿@model BookJourney.Models.Review
+
+@{
+    ViewData["Title"] = "Изтриване на рецензия";
+}
+
+<h1>Изтриване на рецензия</h1>
+
+<div class="row">
+    <!-- ЛЯВО: данни -->
+    <div class="col-md-8">
+        <h4>Ревю</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">Книга</dt>
+            <dd class="col-sm-9">@Model.Book.Title</dd>
+
+            <dt class="col-sm-3">Автор</dt>
+            <dd class="col-sm-9">@Model.Book.Author</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Text)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Text)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Rating)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Rating)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PublishedOn)</dt>
+            <dd class="col-sm-9">
+                @Model.PublishedOn.ToLocalTime().ToString("HH:mm dd.MM.yyyy")
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" class="mt-3" >
+            <input type="hidden" asp-for="Id" />
+            <input type="submit" value="Изтрий" class="btn btn-danger" />
+            <a asp-action="Index" class="btn btn-secondary ms-2">Назад към списъка</a>
+        </form>
+    </div>
+
+    <!-- ДЯСНО: корица -->
+    <div class="col-md-4 text-center">
+        @if (!string.IsNullOrWhiteSpace(Model.Book.CoverImagePath))
+        {
+            <img src="@Model.Book.CoverImagePath"
+                 alt="Корица"
+                 class="img-fluid rounded shadow"
+                 style="max-height: 360px; object-fit: contain;" />
+        }
+        else
+        {
+            <div class="border rounded p-3 text-muted">
+                Няма налична корица
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,179 @@
+@model BookJourney.Models.Book
+@using BookJourney.Enums
+
+@{
+    ViewData["Title"] = "Нова книга";
+    ViewData["FullWidth"] = true;
+}
+
+<link rel="stylesheet" href="~/css/books.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+
+<div class="books-page">
+    <h1 class="books-title">Нова книга</h1>
+    <div class="bj-form-divider"></div>
+
+    <div class="row">
+        <div class="col-12">
+        <form asp-action="Create" method="post" enctype="multipart/form-data" novalidate class="bj-form-card">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <!-- Заглавие -->
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <!-- Автор -->
+                    <div class="mb-3">
+                        <label asp-for="Author" class="form-label"></label>
+                        <input asp-for="Author" class="form-control" />
+                        <span asp-validation-for="Author" class="text-danger"></span>
+                    </div>
+
+                    <!-- Жанр -->
+                    <div class="mb-3">
+                        <label asp-for="Genre" class="form-label"></label>
+                        <select asp-for="Genre" class="form-select" asp-items="ViewBag.Genres">
+                            <option value="0" selected disabled>Изберете жанр</option>
+                        </select>
+                        <span asp-validation-for="Genre" class="text-danger"></span>
+                    </div>
+
+                    <!-- Общо страници -->
+                    <div class="mb-3">
+                        <label asp-for="TotalPages" class="form-label"></label>
+                        <input asp-for="TotalPages" type="number" class="form-control" />
+                        <span asp-validation-for="TotalPages" class="text-danger"></span>
+                    </div>
+
+                    <!-- Статус -->
+                    <div class="mb-3">
+                        <label asp-for="Status" class="form-label"></label>
+                        <select asp-for="Status" class="form-select" asp-items="ViewBag.Statuses">
+                            <option value="0" selected disabled>Изберете статус</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+
+                    <!-- Прочетени страници (само при "Чете се") -->
+                    <div class="mb-3" id="pagesReadGroup">
+                        <label asp-for="PagesRead" class="form-label"></label>
+                        <input asp-for="PagesRead" type="number" class="form-control" />
+                        <span asp-validation-for="PagesRead" class="text-danger"></span>
+                    </div>
+
+                    <div class="bj-form-actions">
+                        <button type="submit" class="btn bj-books-btn bj-books-btn-primary">Създай</button>
+                        <a asp-action="Index" class="btn bj-books-btn bj-books-btn-ghost">Назад</a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex flex-column align-items-center">
+                    <div class="text-center pt-5">
+                        <img id="coverPreview"
+                             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300'%3E%3Crect fill='%23e9ecef' width='200' height='300'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='16' fill='%236c757d' text-anchor='middle' dominant-baseline='middle'%3EКорица%3C/text%3E%3C/svg%3E"
+                             alt="Корица на книга"
+                             class="bj-cover-preview mb-3" />
+
+                        <div class="mb-2">
+                            <button type="button" id="editCoverBtn" class="btn bj-books-btn bj-books-btn-ghost">Избери корицата</button>
+                        </div>
+                    </div>
+
+                    <input asp-for="CoverFile" type="file" class="form-control d-none" id="coverImageInput" accept=".jpg,.jpeg,.png,.webp" />
+                    <span asp-validation-for="CoverFile" class="text-danger mt-2"></span>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        (function () {
+            const statusSelect = document.getElementById("Status");
+            const pagesGroup = document.getElementById("pagesReadGroup");
+            const pagesInput = document.getElementById("PagesRead");
+
+            function isReadingSelected() {
+                const opt = statusSelect.options[statusSelect.selectedIndex];
+                const text = (opt?.text || "").trim().toLowerCase();
+                return text === "чете се";
+            }
+
+            function togglePagesRead() {
+                const show = isReadingSelected();
+                pagesGroup.style.display = show ? "" : "none";
+
+                if (!show && pagesInput) {
+                    pagesInput.value = 0;
+                }
+            }
+
+            togglePagesRead();
+            statusSelect.addEventListener("change", togglePagesRead);
+        })();
+
+        // Preview за корицата
+        const coverFileInput = document.getElementById('coverImageInput');
+        const coverPreview = document.getElementById('coverPreview');
+        const editCoverBtn = document.getElementById('editCoverBtn');
+
+        // Бутонът отваря file picker-а
+        editCoverBtn.addEventListener('click', function () {
+            coverFileInput.click();
+        });
+
+        // Preview + валидация
+        coverFileInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Позволени формати: JPG, PNG, WEBP');
+                this.value = '';
+                return;
+            }
+
+            const previewUrl = URL.createObjectURL(file);
+            coverPreview.src = previewUrl;
+
+            coverPreview.onload = function () {
+                URL.revokeObjectURL(previewUrl);
+            };
+        });
+            </script>
+
+    <script>
+        // Ensure placeholders are shown on initial load (forces selects to empty)
+        (function () {
+            try {
+                const genre = document.querySelector('select[name="Genre"]');
+                if (genre) {
+                    genre.value = "";
+                }
+
+                const status = document.querySelector('select[name="Status"]');
+                if (status) {
+                    status.value = "";
+                    status.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            } catch (e) {
+                // ignore
+                console.error(e);
+            }
+        })();
+    </script>
+}
+</div>

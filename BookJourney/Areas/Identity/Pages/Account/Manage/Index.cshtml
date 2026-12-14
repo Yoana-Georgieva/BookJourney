@@ -1,0 +1,100 @@
+@page
+@using BookJourney.Models
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Моят профил";
+}
+
+<link rel="stylesheet" href="~/css/books.css" asp-append-version="true" />
+
+
+
+<div class="row g-4 align-items-start">
+    <div class="col-12 col-lg-8">
+        <!-- 🔹 ВИНАГИ показваме формата -->
+        <form method="post" enctype="multipart/form-data" class="bj-form-card">
+            <div class="mb-3 manage-profile-col">
+                <img id="profilePreview"
+                     src="@Model.ProfileImageToShow"
+                     asp-append-version="true"
+                     alt="Профилна снимка"
+                     style="width:150px;height:150px;object-fit:cover;border-radius:50%;" />
+                <div class="d-flex gap-2 flex-wrap justify-content-center">
+                    <button type="button"
+                            id="editPhotoBtn"
+                            class="btn btn-outline-secondary btn-sm">
+                        Редактирай снимката
+                    </button>
+                    @if (Model.ProfileImageToShow != ApplicationUser.DefaultProfileImagePath)
+                    {
+                        <button type="submit" form="removePhotoForm" class="btn btn-outline-danger btn-sm">
+                            Премахни снимката
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Input.ProfileImage"
+                       type="file"
+                       class="form-control"
+                       id="profileImageInput"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       hidden/>
+                <span asp-validation-for="Input.ProfileImage" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.FirstName" class="form-label"></label>
+                <input asp-for="Input.FirstName" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.LastName" class="form-label"></label>
+                <input asp-for="Input.LastName" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn bj-books-btn bj-books-btn-primary">
+                Запази
+            </button>
+        </form>
+    </div>
+</div>
+@if (Model.ProfileImageToShow != ApplicationUser.DefaultProfileImagePath)
+{
+    <form id="removePhotoForm" method="post" asp-page-handler="RemovePhoto"></form>
+}
+
+@section Scripts {
+    <script>
+        const fileInput = document.getElementById('profileImageInput');
+        const previewImg = document.getElementById('profilePreview');
+        const editBtn = document.getElementById('editPhotoBtn');
+
+        // 👉 бутонът отваря file picker-а
+        editBtn.addEventListener('click', function () {
+            fileInput.click();
+        });
+
+        // 👉 preview + валидация
+        fileInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Позволени формати: JPG, PNG, WEBP');
+                this.value = '';
+                return;
+            }
+
+            const previewUrl = URL.createObjectURL(file);
+            previewImg.src = previewUrl;
+
+            previewImg.onload = function () {
+                URL.revokeObjectURL(previewUrl);
+            };
+        });
+    </script>
+}

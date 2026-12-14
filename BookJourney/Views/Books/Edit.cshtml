@@ -1,0 +1,174 @@
+@model BookJourney.Models.Book
+
+@{
+    ViewData["Title"] = "Редакция на книга";
+    ViewData["FullWidth"] = true;
+
+    var notes = ViewBag.Notes as List<string>;
+    var review = ViewBag.Review;
+    bool canWriteReview = ViewBag.CanWriteReview == null ? true : (bool)ViewBag.CanWriteReview;
+}
+
+<link rel="stylesheet" href="~/css/books.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+
+<div class="books-page">
+    <div class="books-content">
+        <h1 class="books-title">Редакция на книга</h1>
+        <div class="bj-form-divider"></div>
+
+        <div class="bj-edit-card">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="bj-edit-grid">
+                    <!-- ROW 1: Left (inputs) -->
+                    <div class="bj-edit-left">
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Author" class="form-label"></label>
+                            <input asp-for="Author" class="form-control" />
+                            <span asp-validation-for="Author" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Genre" class="form-label"></label>
+                            <select asp-for="Genre" class="form-select" asp-items="ViewBag.Genres"></select>
+                            <span asp-validation-for="Genre" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TotalPages" class="form-label"></label>
+                            <input asp-for="TotalPages" type="number" class="form-control" />
+                            <span asp-validation-for="TotalPages" class="text-danger"></span>
+                        </div>
+
+                        <!-- ✅ CoverFile input остава в същата форма, но label-ът НЕ е тук -->
+                        <div class="mb-3">
+                            <input asp-for="CoverFile"
+                                   type="file"
+                                   class="d-none"
+                                   id="coverImageInput"
+                                   accept=".jpg,.jpeg,.png,.webp" />
+                            <span asp-validation-for="CoverFile" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- ROW 1: Right (cover) -->
+                    <aside class="bj-edit-right">
+                        <div class="bj-edit-cover">
+                            <div class="bj-cover-label">Снимка на корицата</div>
+
+                            <img id="coverPreview"
+                                 src="@(!string.IsNullOrEmpty(Model.CoverImagePath) ? Model.CoverImagePath : "/images/covers/cover-placeholder.png")"
+                                 alt="Корица"
+                                 class="bj-cover-preview" />
+
+                            <button type="button" id="editCoverBtn" class="btn bj-books-btn bj-books-btn-ghost mt-2">
+                                Редактирай корицата
+                            </button>
+                        </div>
+                    </aside>
+
+                <!-- ✅ бутони под цялата форма -->
+                <div class="bj-edit-actions">
+                    <button type="submit" class="btn bj-action-btn">
+                        Редакция
+                    </button>
+                    <a asp-action="Index"
+                       asp-route-genre="@Context.Request.Query["genre"]"
+                       asp-route-status="@Context.Request.Query["status"]"
+                       asp-route-sort="@Context.Request.Query["sort"]"
+                       asp-route-search="@Context.Request.Query["search"]"
+                       asp-route-page="@Context.Request.Query["page"]"
+                       asp-route-pageSize="@Context.Request.Query["pageSize"]"
+                       class="btn bj-action-btn">
+                        Назад към списъка
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Cover preview
+        const coverFileInput = document.getElementById('coverImageInput');
+        const coverPreview = document.getElementById('coverPreview');
+        const editCoverBtn = document.getElementById('editCoverBtn');
+
+        if (editCoverBtn && coverFileInput) {
+            editCoverBtn.addEventListener('click', () => coverFileInput.click());
+        }
+
+        if (coverFileInput && coverPreview) {
+            coverFileInput.addEventListener('change', function () {
+                const file = this.files[0];
+                if (!file) return;
+
+                const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Позволени формати: JPG, PNG, WEBP');
+                    this.value = '';
+                    return;
+                }
+
+                const previewUrl = URL.createObjectURL(file);
+                coverPreview.src = previewUrl;
+
+                coverPreview.onload = () => URL.revokeObjectURL(previewUrl);
+            });
+        }
+
+        // Notes slider + add note (UI only)
+        (function () {
+            const addNoteBtn = document.getElementById('addNoteBtn');
+            const notesSlider = document.getElementById('notesSlider');
+
+            if (addNoteBtn) {
+                addNoteBtn.addEventListener('click', function () {
+                    const text = prompt('Добавете бележка:');
+                    if (!text || !text.trim()) return;
+
+                    const trimmed = text.trim();
+
+                    if (notesSlider) {
+                        const div = document.createElement('div');
+                        div.className = 'bj-note bj-note--inline';
+                        div.textContent = trimmed;
+                        notesSlider.appendChild(div);
+                    } else {
+                        const nl = document.getElementById('notesList');
+                        if (nl) {
+                            const div = document.createElement('div');
+                            div.className = 'bj-note';
+                            div.textContent = trimmed;
+                            nl.insertBefore(div, nl.firstChild);
+                        }
+                    }
+                });
+            }
+
+            const prev = document.querySelector('.notes-prev');
+            const next = document.querySelector('.notes-next');
+
+            if (prev && next && notesSlider) {
+                prev.addEventListener('click', () => notesSlider.scrollBy({ left: -220, behavior: 'smooth' }));
+                next.addEventListener('click', () => notesSlider.scrollBy({ left: 220, behavior: 'smooth' }));
+            }
+        })();
+    </script>
+}

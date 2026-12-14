@@ -1,0 +1,179 @@
+@model BooksIndexVM
+
+@{
+    ViewData["Title"] = "Книги";
+    ViewData["FullWidth"] = true;
+}
+
+<link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/books.css" asp-append-version="true" />
+
+<div class="books-page">
+    <h1 class="books-title books-title-index">Моята библиотека</h1>
+    <h4 class="books-title">Моето лично пътешествие между страниците.</h4>
+<div class="books-content">
+    
+
+    <!-- ✅ ФИЛТРИ (GET) -->
+    <form asp-action="Index" method="get" class="books-toolbar">
+        <input type="hidden" name="page" value="1" />
+        <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
+        <div class="books-toolbar-row">
+            <!-- Търсене -->
+            <div class="books-toolbar-field books-toolbar-search">
+                <label class="form-label">Търсене</label>
+                <input class="form-control"
+                       type="text"
+                       name="search"
+                       value="@Model.Search"
+                       placeholder="Заглавие или автор..." />
+            </div>
+
+            <!-- Жанр -->
+            <div class="books-toolbar-field">
+                <label class="form-label">Жанр</label>
+                <select class="form-select bj-select" name="genre" asp-items="Model.Genres">
+                    <option value="">Всички</option>
+                </select>
+            </div>
+
+            <!-- Статус -->
+            <div class="books-toolbar-field">
+                <label class="form-label">Статус</label>
+                <select class="form-select bj-select" name="status" asp-items="Model.Statuses">
+                    <option value="">Всички</option>
+                </select>
+            </div>
+
+            <!-- Сортиране -->
+            <div class="books-toolbar-field">
+                <label class="form-label">Подреди по</label>
+                <select class="form-select bj-select" name="sort" asp-items="Model.SortOptions"></select>
+            </div>
+
+            <!-- Actions -->
+            <div class="books-toolbar-actions">
+                <a asp-action="Create" class="btn bj-books-btn bj-books-btn-add">
+                    <i class="bi bi-plus-circle-fill"></i> Нова книга
+                </a>
+                <div class="books-toolbar-actions-right">
+                    <button class="btn bj-books-btn bj-books-btn-primary" type="submit">Приложи</button>
+
+                    <a class="btn bj-books-btn bj-books-btn-ghost"
+                       asp-action="Index"
+                       asp-route-page="1"
+                       asp-route-pageSize="@Model.PageSize">
+                        Изчисти
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- ✅ ТВОЯТ СТАР GRID (ВИЗУАЛИЗАЦИЯТА) -->
+    <div class="books-grid mt-3">
+        @foreach (var item in Model.Books)
+        {
+            <a class="book-card"
+               asp-action="Details"
+               asp-route-id="@item.Id"
+               asp-route-genre="@Model.Genre"
+               asp-route-status="@Model.Status"
+               asp-route-sort="@Model.Sort"
+               asp-route-search="@Model.Search"
+               asp-route-page="@Model.Page"
+               asp-route-pageSize="@Model.PageSize">
+                <div class="book-cover">
+                    <img src="@(string.IsNullOrEmpty(item.CoverImagePath) ? "/images/covers/cover-placeholder.png" : item.CoverImagePath)"
+                         alt="Корицата на @item.Title" />
+                </div>
+
+                <div class="book-info">
+                    <div class="book-title">@item.Title</div>
+                    <div class="book-author">@item.Author</div>
+                </div>
+            </a>
+        }
+    </div>
+
+    <!-- ✅ PAGINATION (запазва филтрите + сортирането) -->
+    <!-- ✅ PAGINATION (запазва филтрите + сортирането + търсенето) -->
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="Pagination">
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(Model.Page - 1)"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-genre="@Model.Genre"
+                       asp-route-status="@Model.Status"
+                       asp-route-sort="@Model.Sort"
+                       asp-route-search="@Model.Search">
+                        ← Предишна
+                    </a>
+                </li>
+
+                @{
+                    var start = Math.Max(1, Model.Page - 2);
+                    var end = Math.Min(Model.TotalPages, Model.Page + 2);
+                }
+
+                @for (int i = start; i <= end; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-pageSize="@Model.PageSize"
+                           asp-route-genre="@Model.Genre"
+                           asp-route-status="@Model.Status"
+                           asp-route-sort="@Model.Sort"
+                           asp-route-search="@Model.Search">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(Model.Page + 1)"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-genre="@Model.Genre"
+                       asp-route-status="@Model.Status"
+                       asp-route-sort="@Model.Sort"
+                       asp-route-search="@Model.Search">
+                        Следваща →
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
+
+
+</div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const selects = document.querySelectorAll('.books-toolbar .bj-select');
+            function updatePlaceholderState(select) {
+                if (select.value === "") {
+                    select.classList.add('is-placeholder');
+                } else {
+                    select.classList.remove('is-placeholder');
+                }
+            }
+            selects.forEach(s => {
+                updatePlaceholderState(s);
+                s.addEventListener('change', () => updatePlaceholderState(s));
+            });
+        })();
+    </script>
+}

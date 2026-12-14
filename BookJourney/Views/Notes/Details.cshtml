@@ -1,0 +1,40 @@
+﻿@model BookJourney.Models.Note
+
+@{
+    ViewData["Title"] = "Детайли за бележка";
+}
+
+<h1>Детайли за бележка за "@Model.Book.Title" </h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Book)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Book.Title)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DateCreated)
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.DateCreated.ToLocalTime().ToString("HH:mm dd.MM.yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Page)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Page)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NoteContent)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NoteContent)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Index">Назад към списъка</a>
+</div>

@@ -1,0 +1,58 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var defaultImage = Url.Content("~/images/register/default_profile_picture.png");
+    var profileImage = !string.IsNullOrEmpty(user?.ProfileImagePath)
+        ? Url.Content(user.ProfileImagePath)   
+        : defaultImage;
+}
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="bj-user dropdown">
+        <button class="bj-user-toggle dropdown-toggle"
+                type="button"
+                id="userDropdown"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-haspopup="true">
+
+            <img class="bj-user-avatar"
+                 src="@profileImage"
+                 alt="Профилна снимка"
+                 onerror="this.onerror=null;this.src='@defaultImage';" />
+
+            <span class="bj-user-label">Моят профил</span>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end bj-user-menu" aria-labelledby="userDropdown">
+            <li>
+                <a class="dropdown-item bj-user-item"
+                   asp-area="Identity"
+                   asp-page="/Account/Manage/Index">
+                    <i class="bi bi-gear"></i> Настройки на профила
+                </a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li>
+                <form asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    <button type="submit" class="dropdown-item bj-user-item bj-user-logout">
+                        <i class="bi bi-box-arrow-right"></i> Изход
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <a class="bj-btn bj-btn-outline" asp-area="Identity" asp-page="/Account/Login">Вход</a>
+    <a class="bj-btn bj-btn-solid" asp-area="Identity" asp-page="/Account/Register">Регистрация</a>
+}

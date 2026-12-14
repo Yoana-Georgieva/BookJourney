@@ -1,0 +1,22 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Управление на профила";
+}
+
+<div class="manage-shell">
+    <h1 class="manage-title">@ViewData["Title"]</h1>
+
+    <div class="manage-subtitle">Промени настройките на профила</div>
+    <hr class="manage-divider" />
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <partial name="_ManageNav" />
+        </div>
+        <div class="col-md-9">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+@RenderSection("Scripts", required: false)

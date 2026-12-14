@@ -1,0 +1,369 @@
+﻿/* ===== Home: Hero section ===== */
+.hero {
+    min-height: 700px;
+    padding: 0;
+    margin-top: -10px;
+    background: url("/images/layout/background_swan3.png") no-repeat center;
+    background-size: cover;
+    position: relative;
+    isolation: isolate; /* keep overlays below text */
+}
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(245, 238, 225, 0.35);
+        z-index: 0;
+    }
+    .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit; /* взима същата картинка */
+    filter: saturate(1.15) contrast(1.05);
+    opacity: 0.9;
+    z-index: 0;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(22px, 3.2vw, 48px) clamp(10px, 2vw, 18px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 2.2vw, 28px);
+}
+
+.hero-left {
+    flex: 1;
+    max-width: 620px;
+    padding-left: 0;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-textbox {
+    display: inline-block;
+    padding: 18px 22px;
+    background: rgba(245, 239, 223, 0.85);
+    opacity: 0.85;
+    border: 1px solid rgba(59, 42, 26, 0.12);
+    border-radius: 16px;
+    backdrop-filter: blur(3px);
+}
+
+.hero-textbox--no-bg {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    backdrop-filter: none;
+    opacity: 1;
+}
+
+.hero-textbox--center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 3.6vw, 56px);
+    line-height: 1.06;
+    color: #433a30;
+    margin: 0 0 14px 0;
+}
+
+.hero-title-centered {
+    text-align: center;
+    width: 100%;
+}
+
+.hero-welcome-subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(20px, 1.1vw, 18px);
+    color: rgba(47, 43, 39, 0.95);
+    text-align: center;
+    margin: 6px 0 0 0;
+}
+
+.hero-welcome-box {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 10px 12px;
+}
+
+.hero-subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(16px, 1.25vw, 19px);
+    color: rgba(47, 43, 39, 0.92);
+    font-weight: 300;
+    margin: 6px auto 20px auto;
+    max-width: 520px;
+    line-height: 1.55;
+    text-align: center;
+}
+
+.hero-actions {
+    margin-top: 8px;
+}
+
+.hero-actions--center {
+    text-align: center;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: rgba(60, 70, 60, 0.88);
+    color: #f0ece2;
+    text-decoration: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 1.2vw, 20px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    border: 1px solid rgba(60, 70, 60, 0.9);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+    .hero-btn:hover {
+        color: #f0ece2;
+        box-shadow: 0 10px 22px rgba(0,0,0,0.16);
+        transform: translateY(-1px);
+    }
+
+/* дясната картинка */
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 0;
+    overflow: visible;
+}
+
+.hero-img {
+    width: min(760px, 100%);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 18px 22px rgba(0,0,0,0.12));
+    transform: translateX(clamp(18px, 3.2vw, 64px)) scale(1.12);
+    transform-origin: right center;
+}
+
+/* ===== Home: Section 2 (features cards) ===== */
+.features {
+    padding: clamp(28px, 5vw, 56px) 0;
+    background: url("/images/layout/social_proof_background.png") no-repeat center;
+    background-size: cover;
+    position: relative;
+}
+
+.features-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: clamp(18px, 4vw, 60px);
+}
+
+.features-title {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3.2vw, 44px);
+    color: #3b2a1a;
+    margin: 0 0 clamp(16px, 3vw, 28px) 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(14px, 2.2vw, 24px);
+}
+
+.feature-card {
+    background: rgba(77, 116, 68, 0.35);
+    border: 1px solid rgba(59, 42, 26, 0.18);
+    border-radius: 10px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.06);
+    backdrop-filter: blur(2px);
+}
+
+.feature-icon {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+    .feature-icon img {
+        width: min(310px, 90%);
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 10px 12px rgba(0,0,0,0.08));
+    }
+
+.feature-text {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.35;
+    color: #3b2a1a;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+/*
+    .hero-right {
+        width: 100%;
+        justify-content: flex-start;
+    }*/
+
+    .hero-img {
+        width: min(520px, 100%);
+        transform: translateX(0) scale(1.04);
+        transform-origin: left center;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Reviews (sticky notes) ===== */
+.reviews {
+    background: url("/images/layout/social_proof_background.png") no-repeat center;
+    background-size: cover;
+    position: relative;
+    padding: clamp(40px, 6vw, 80px) 0;
+}
+
+.reviews-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: clamp(18px, 4vw, 60px);
+}
+
+.reviews-title {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3.2vw, 44px);
+    color: #3b2a1a;
+    margin: 0 0 6px 0;
+}
+
+.reviews-subtitle {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(15px, 1.3vw, 18px);
+    color: #3b2a1a;
+    margin: 0 0 clamp(18px, 3vw, 32px) 0;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, 2.2vw, 26px);
+    align-items: start;
+}
+
+/* NOTE CARD */
+.note {
+    position: relative;
+    border-radius: 14px;
+    padding: 18px 18px 14px;
+    /* зеленикаво-бежов лист */
+    background: url("/images/layout/layout_background.jpg") no-repeat center;
+    background-size: cover;
+    position: relative;
+    border: 1px solid rgba(143,169,139,0.75);
+    box-shadow: 0 16px 26px rgba(0,0,0,0.12);
+}
+
+/* PIN */
+.note-pin {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(60, 70, 60, 0.95);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* handwriting text */
+.note-text {
+    margin: 16px 0 14px;
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    line-height: 1.2;
+    color: #3b2a1a;
+}
+
+/* footer */
+.note-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.note-name {
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+    color: #3b2a1a;
+}
+
+/* subtle randomness (реалистично разместване) */
+.note-1 {
+    transform: rotate(-1.2deg);
+}
+
+.note-2 {
+    transform: rotate(0.9deg) translateY(8px);
+}
+
+.note-3 {
+    transform: rotate(-0.6deg) translateY(4px);
+}
+
+.note-4 {
+    transform: rotate(1.1deg) translateY(10px);
+}
+
+/* responsive */
+@media (max-width: 992px) {
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .note-1, .note-2, .note-3, .note-4 {
+        transform: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,199 @@
+html, body {
+    height: 100%;
+}
+
+/* Ensure site page background covers full viewport to avoid white edges */
+body {
+    background-image: url("/images/layout/social_proof_background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ✅ Header не трябва да се свива */
+.bj-header {
+    flex-shrink: 0;
+}
+
+/* ✅ Wrapper за main съдържанието - трябва да е flex: 1 за sticky footer */
+body > .container,
+body > .container-fluid,
+body > div.container,
+body > div.container-fluid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; /* ✅ бута футъра надолу */
+}
+
+.header {
+    background-color: #ddd5be !important;
+}
+
+.bookJourney {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 30px;
+    margin-left: 10px;
+    color: #403f3f;
+}
+.navbar, .footer {
+    background-color: #ddd5be !important;
+}
+
+a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}
+.navbar .nav-link {
+    color: #403f3f !important;
+}
+.navbar .nav-item {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 22px;
+}
+
+.logo {
+    height: 50px;
+    width: 80px;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #ddd5be;
+}
+
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+/* ===== Footer ===== */
+
+.bj-footer {
+    background-color: #ddd5be;
+    color: #3b2a1a;
+    font-family: Georgia, "Times New Roman", serif;
+    padding: 48px 0 36px; /* ⬅️ вътрешно разстояние */
+    position: relative;
+    margin-top: auto; /* ✅ важно за sticky footer - бута футъра надолу */
+    flex-shrink: 0; /* ✅ предотвратява свиване на футъра */
+}
+    .bj-footer::before,
+    .bj-footer::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: repeating-linear-gradient( to right, rgba(59, 42, 26, 0.35), rgba(59, 42, 26, 0.35) 10px, transparent 10px, transparent 22px );
+    }
+
+    /* горната линия */
+    .bj-footer::before {
+        top: 18px; /* ⬅️ отстояние отгоре (като на снимката) */
+    }
+
+    /* долната линия */
+    .bj-footer::after {
+        bottom: 18px; /* ⬅️ отстояние отдолу */
+    }
+
+
+/* вътрешна подредба */
+.bj-footer-inner {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 0px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+}
+
+/* колони */
+.bj-footer-col h4 {
+    font-size: 18px;
+    margin-bottom: 2px;
+}
+
+.bj-footer-text {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 8px 0 0;
+}
+
+.bj-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* разстояние между логото и текста */
+    font-size: 22px;
+}
+
+/* самото лого */
+.bj-footer-logo {
+    height: 32px; /* ⬅️ контролираш размера тук */
+    width: auto;
+    display: block;
+}
+
+
+/* социални иконки (семпли, без картинки) */
+.bj-footer-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+    .bj-footer-socials a {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(60, 70, 60, 0.85);
+        color: #f0ece2;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .bj-footer-socials i {
+        font-size: 18px;
+    }
+
+
+/* долна част */
+.bj-footer-bottom {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .bj-footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .bj-footer-socials {
+        justify-content: center;
+    }
+}
+
+.footer {
+    position: static; /* ✅ важно */
+    margin-top: auto; /* ✅ ако main е по-малък, футъра пак е долу */
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    color: #ddd5be;
+}

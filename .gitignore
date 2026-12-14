@@ -1,0 +1,80 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+*.sln.user
+*.VC.db
+*.VC.VC.opendb
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# User-specific files
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+
+# Node/npm
+node_modules/
+dist/
+package-lock.json
+npm-debug.log
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build/Test
+TestResults/
+coverage/
+.nyc_output/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Bower
+bower_components/
+
+# Frontend dependencies
+wwwroot/lib/
+wwwroot/node_modules/
+
+# Log files
+*.log
+logs/
+
+# Misc
+.cache/
+.sass-cache/
+*.tmp
+Thumbs.db

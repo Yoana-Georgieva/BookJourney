@@ -1,0 +1,134 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+    ViewData["FullWidth"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+@using BookJourney.Models
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+        <div class="hero-left @(User.Identity != null && User.Identity.IsAuthenticated ? "is-centered" : "")">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                var currentUser = await UserManager.GetUserAsync(User);
+                var firstName = string.IsNullOrWhiteSpace(currentUser?.FirstName) ? "" : currentUser.FirstName;
+                var lastName = string.IsNullOrWhiteSpace(currentUser?.LastName) ? "" : $" {currentUser.LastName}";
+                <div class="hero-welcome-box">
+                    <h1 class="hero-title hero-title-centered">Здравей отново, @firstName@lastName!</h1>
+                    <p class="hero-welcome-subtitle">Продължи своето читателско пътешествие.</p>
+                </div>
+            }
+            else
+            {
+                <div class="hero-textbox hero-textbox--no-bg hero-textbox--center">
+                    <h1 class="hero-title">Твоят личен<br />читателски дневник</h1>
+
+                    <p class="hero-subtitle fw-bold">
+                        Организирай книгите, записвай мисли и следи своя напредък по лесен и приятен начин.
+                    </p>
+                </div>
+
+                <div class="hero-actions hero-actions--center">
+                    <a class="hero-btn" asp-area="Identity" asp-page="/Account/Register">
+                        Започни безплатно
+                    </a>
+                </div>
+            }
+        </div>
+
+    </div>
+</section>
+
+<section class="features">
+ 
+    <div class="features-inner">
+        <h2 class="features-title">Опрости четенето си с лекота!</h2>
+
+        <div class="features-grid">
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <img src="~/images/layout/books.png" alt="Купчина книги" />
+                </div>
+                <p class="feature-text">Записвай лесно книги, които може да забравиш.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <img src="~/images/layout/notes_checklist.png" alt="Бележки и цитати" />
+                </div>
+                <p class="feature-text">Отбелязвай любими цитати и хрумвания, докато четеш.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <img src="~/images/layout/progress_bars.png" alt="Статистика" />
+                </div>
+                <p class="feature-text">Проследявай пътя си между страниците, когато пожелаеш.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <img src="~/images/layout/open_book_pen.png" alt="Учиш или работиш" />
+                </div>
+                <p class="feature-text">Четеш за училище или проект? Записките ти вървят с теб.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="reviews">
+    <div class="reviews-inner">
+        <h2 class="reviews-title">Какво казват читателите?</h2>
+        <p class="reviews-subtitle">Няколко впечатления от BookJourney.</p>
+
+        <div class="reviews-grid">
+            <article class="note note-1">
+                <div class="note-pin"></div>
+                <p class="note-text">
+                    „Най-накрая си подредих книгите и бележките. Много ми харесва да си водя списък с изчетените книги.“
+                </p>
+                <div class="note-footer">
+                    <span class="note-name">Мила</span>
+                </div>
+            </article>
+
+            <article class="note note-2">
+                <div class="note-pin"></div>
+                <p class="note-text">
+                    „Записването на цитати е любимата ми част. Връщам се към тях постоянно.“
+                </p>
+                <div class="note-footer">
+                    <span class="note-name">Николай</span>
+                </div>
+            </article>
+
+            <article class="note note-3">
+                <div class="note-pin"></div>
+                <p class="note-text">
+                    „За училище ми е изключително удобно, защото всичко е на едно място и не се губя в тетрадки.“
+                </p>
+                <div class="note-footer">
+                    <span class="note-name">Мария</span>
+                </div>
+            </article>
+
+            <article class="note note-4">
+                <div class="note-pin"></div>
+                <p class="note-text">
+                    „Следя си напредъка от прочетени книги се мотивирам все повече да чета.“
+                </p>
+                <div class="note-footer">
+                    <span class="note-name">Иван</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+

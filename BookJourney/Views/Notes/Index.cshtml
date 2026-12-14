@@ -1,0 +1,57 @@
+﻿@model IEnumerable<BookJourney.Models.Note>
+
+@{
+    ViewData["Title"] = "Бележки";
+}
+
+<h1>Бележки</h1>
+
+<p>
+    <a asp-action="Create">Нова бележка</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Book)   
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateCreated)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Page)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NoteContent)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Book.Title)
+            </td>
+            <td>
+                    @item.DateCreated.ToLocalTime().ToString("HH:mm dd.MM.yyyy")
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Page)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NoteContent)
+            </td>
+            <td>             
+                <a asp-action="Details" asp-route-id="@item.Id">Детайли</a> |
+            </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Редактирай</a> |
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.Id">Изтрий</a> 
+                </td>
+        </tr>
+}
+    </tbody>
+</table>

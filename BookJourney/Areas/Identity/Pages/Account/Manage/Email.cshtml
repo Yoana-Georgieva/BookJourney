@@ -1,0 +1,42 @@
+@page
+@model EmailModel
+@{
+    ViewData["Title"] = "Имейл";
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<link rel="stylesheet" href="~/css/books.css" asp-append-version="true" />
+
+<div class="bj-form-card">
+    <h3 class="manage-title mb-3">Промяна на имейл</h3>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="alert alert-info">@Model.StatusMessage</div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label">Текущ имейл</label>
+        <input class="form-control" value="@Model.Email" disabled />
+        @if (!Model.IsEmailConfirmed)
+        {
+            <form method="post" asp-page-handler="SendVerificationEmail" class="mt-2">
+                <button type="submit" class="btn bj-books-btn bj-books-btn-primary btn-sm">Изпрати потвърждение</button>
+            </form>
+        }
+    </div>
+
+    <form method="post" asp-page-handler="ChangeEmail">
+        <div class="mb-3">
+            <label asp-for="Input.NewEmail" class="form-label"></label>
+            <input asp-for="Input.NewEmail" class="form-control" />
+            <span asp-validation-for="Input.NewEmail" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn bj-books-btn bj-books-btn-primary">Запази</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
